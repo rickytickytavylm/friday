@@ -11,12 +11,13 @@
   --paper:  #fbf9f7;
   --ink:    #1c1614;
   --ink-2:  #6d625c;
-  --pine:   #ed3833;
-  --pine-d: #c42e2a;
+  --pine:   #caffa6;
+  --pine-d: #b6f08a;
+  --leaf:   #245c1e;
   --bark:   #090909;
   --sand:   #efe6e2;
   --clay:   #e4d4ce;
-  --wine:   #ed3833;
+  --wine:   #caffa6;
   --line:   rgba(46, 33, 28, 0.14);
   --line-l: rgba(255, 246, 240, 0.22);
 
@@ -45,7 +46,7 @@ body {
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
 }
-::selection { background: var(--pine); color: #fff; }
+::selection { background: var(--pine); color: #14210c; }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -179,8 +180,8 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
 .btn-sm { padding: 11px 20px; font-size: 14px; }
 .btn-lg { padding: 19px 34px; font-size: 18px; }
 .btn-ink { background: var(--ink); color: var(--cream); }
-.btn-ink:hover { background: var(--pine); color: #fff; }
-.btn-acc { background: var(--pine); color: #fff; }
+.btn-ink:hover { background: var(--pine); color: #14210c; }
+.btn-acc { background: var(--pine); color: #14210c; }
 .btn-acc:hover { background: var(--ink); color: var(--cream); }
 .btn-ghost {
   background: transparent;
@@ -221,14 +222,14 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
+  object-position: center 42%;
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(6, 8, 12, 0.5) 0%, rgba(6, 8, 12, 0.22) 46%, rgba(6, 8, 12, 0.4) 100%);
+  background: linear-gradient(180deg, rgba(8, 22, 48, 0.38) 0%, rgba(8, 22, 48, 0.08) 48%, rgba(8, 22, 48, 0.28) 100%);
   pointer-events: none;
 }
 .hero-copy { width: min(920px, 100%); }
@@ -238,8 +239,8 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
 .hero-sub,
 .hero-note { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
 .hero .bf-dot { background: #fff; }
-.hero .btn-acc { background: #ed3833; color: #fff; }
-.hero .btn-acc:hover { background: #fff; color: #111; }
+.hero .btn-acc { background: #caffa6; color: #14210c; }
+.hero .btn-acc:hover { background: #fff; color: #14210c; }
 .bf-pill {
   display: inline-flex;
   align-items: center;
@@ -505,7 +506,7 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
   padding: 16px 18px 14px;
   border-radius: 16px;
   background: var(--pine);
-  color: #fff;
+  color: #14210c;
   transform: rotate(-6deg);
   animation: drift 7s ease-in-out 1s infinite;
 }
@@ -550,7 +551,7 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
 .ticker {
   margin-top: 0;
   background: var(--pine);
-  color: #fff6f0;
+  color: #14210c;
   overflow: hidden;
   padding: 14px 0;
 }
@@ -573,12 +574,18 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
 .band { padding: 110px 0; }
 .band-dark {
   background:
-    radial-gradient(90% 80% at 100% 0%, rgba(237, 56, 51, 0.2), transparent 46%),
+    radial-gradient(90% 80% at 100% 0%, rgba(202, 255, 166, 0.22), transparent 46%),
     radial-gradient(70% 60% at 0% 100%, rgba(16, 48, 56, 0.55), transparent 52%),
     #090909;
   color: #f7f4f1;
 }
-.band-pine  { background: var(--pine);  color: #fff; }
+.band-pine  { background: var(--pine);  color: #14210c; }
+.band-pine .num-light { color: rgba(20, 33, 12, 0.55); }
+.band-pine .h2,
+.band-pine .lead-light,
+.band-pine .lead-light b { color: #14210c; }
+.band-pine .btn-acc { background: #14210c; color: #caffa6; }
+.band-pine .btn-acc:hover { background: #fff; color: #14210c; }
 
 .num {
   font-weight: 700;
@@ -635,6 +642,10 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
+.grid-one {
+  grid-template-columns: minmax(0, 860px);
+  justify-content: center;
+}
 .card {
   display: flex;
   flex-direction: column;
@@ -664,7 +675,7 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pine);
+  color: var(--leaf);
 }
 .card-title {
   margin-top: 12px;
@@ -804,7 +815,7 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--pine);
+  color: var(--leaf);
 }
 .person-bio {
   margin-top: 12px;
@@ -862,7 +873,7 @@ h1, h2, h3, .btn, .num, .bf-pill, .fc-name, .price b, .chip, .mob-btn, .logo-wor
 .foot-note { max-width: 36ch; color: #7a6560; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .foot a { text-decoration: none; }
-.foot a:hover { color: var(--pine); }
+.foot a:hover { color: var(--leaf); }
 .foot-meta {
   display: flex;
   justify-content: space-between;
@@ -933,7 +944,7 @@ body.nav-lock { position: fixed; width: 100%; }
   text-align: center;
   border-radius: 999px;
   background: var(--pine);
-  color: #fff;
+  color: #14210c;
   font-weight: 700;
   font-size: 16px;
   box-shadow: 0 16px 40px -12px rgba(34, 26, 18, 0.55);
@@ -1001,7 +1012,7 @@ body.nav-lock .mob-bar { visibility: hidden; }
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pine);
+    color: var(--leaf);
   }
   .top-links a {
     font-family: var(--display);
@@ -1032,7 +1043,7 @@ body.nav-lock .mob-bar { visibility: hidden; }
   .top.nav-open .nav-toggle-box::after { background: var(--ink); }
 
   .hero { padding: calc(var(--nav-h) + 20px) 20px 48px; }
-  .hero-bg img { object-position: center 78%; }
+  .hero-bg img { object-position: center 32%; }
   .hero-h { font-size: clamp(36px, 10vw, 52px); }
   .hero-kicker { font-size: clamp(18px, 5vw, 24px); }
   .hero-sub { margin-top: 14px; }
