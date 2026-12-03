@@ -8,9 +8,9 @@ window.BF_CONFIG = {
 
   WIDGETS: {
     start: {
-      title: "Новый старт",
-      hash: "35eb58dbbe15ef91bd407f5879e832aea8499c16",
-      src: "https://tvoi-shag.online/pl/lite/widget/script?id=1693202",
+      title: "Новый старт: видеокурс поддержки при зависимом поведении",
+      hash: "aeb871bc7a52cd8615bc524d3e33012dc4c3c21e",
+      src: "https://tvoi-shag.online/pl/lite/widget/script?id=1695996",
     },
   },
 
